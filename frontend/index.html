@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEMSU AskBot | Campus Mini-Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="logo">
+            NEMSU <span>AskBot</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#chatbot">AskBot</a>
+            <a href="#contact">Contact</a>
+            <a href="#concern-form">Submit Concern</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="welcome">WELCOME TO NEMSU CANTILAN</p>
+
+                <h1>
+                    Your Campus.<br>
+                    Your Questions.<br>
+                    <span>Your Guide.</span>
+                </h1>
+
+                <p class="description">
+                    Need help with campus information? Have a question
+                    or concern? NEMSU AskBot makes it easier for students
+                    to find helpful information, ask questions, and submit
+                    concerns through one convenient platform.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#chatbot" class="hero-button">
+                        Ask NEMSU AskBot
+                    </a>
+
+                    <a href="#concern-form" class="secondary-button">
+                        Submit a Concern
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+            <p class="section-label">GET TO KNOW US</p>
+
+            <h2>About NEMSU AskBot</h2>
+
+            <p class="about-description">
+                NEMSU AskBot is a student-friendly campus mini-portal
+                developed to make accessing campus information and
+                submitting concerns more convenient for students
+                of NEMSU Cantilan.
+            </p>
+
+            <p class="about-description">
+                Through AI-powered assistance, students can ask
+                questions about campus-related information and receive
+                helpful responses. The platform also provides an online
+                concern submission system where inquiries can be
+                organized, categorized, and monitored.
+            </p>
+
+            <div class="goal-box">
+                <h3>Our Goal</h3>
+
+                <p>
+                    To provide a simple and accessible platform that
+                    helps improve communication between students
+                    and campus offices.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features" id="features">
+            <p class="section-label">OUR SERVICES</p>
+
+            <h2>What Can You Do?</h2>
+
+            <p class="features-description">
+                Explore the tools designed to make student
+                inquiries and campus communication easier.
+            </p>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+                    <div class="feature-icon">✦</div>
+
+                    <h3>AI Campus Assistant</h3>
+
+                    <p>
+                        Ask questions about campus information,
+                        student guidelines, enrollment, grading,
+                        scholarships, and other available
+                        student resources.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✉</div>
+
+                    <h3>Online Concern Submission</h3>
+
+                    <p>
+                        Submit questions, requests, and concerns
+                        online through a convenient digital
+                        submission form.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+
+                    <h3>Smart Concern Management</h3>
+
+                    <p>
+                        Organize concerns into categories such as
+                        Registrar, CITE, Cashier, and OSAS, generate
+                        summaries, and monitor their status.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- AI CHATBOT SECTION -->
+        <section class="chatbot-section" id="chatbot">
+
+            <p class="section-label">AI-POWERED CAMPUS ASSISTANCE</p>
+
+            <h2>Ask NEMSU AskBot</h2>
+
+            <p class="chatbot-description">
+                Have questions about NEMSU Cantilan?
+                Chat with our AI assistant to find helpful campus information.
+            </p>
+
+            <div class="chatbot-box">
+
+                <div class="chatbot-header">
+                    <div class="chatbot-avatar">✦</div>
+
+                    <div>
+                        <h3>NEMSU AskBot</h3>
+                        <span>Campus Information Assistant</span>
+                    </div>
+
+                    <span class="chatbot-status">Online</span>
+                </div>
+
+                <div
+                    id="chatMessages"
+                    class="chat-messages"
+                    aria-live="polite"
+                    aria-relevant="additions"
+                >
+                    <div class="bot-message">
+                        Hello! I'm NEMSU AskBot. Welcome to NEMSU Cantilan!
+                        What would you like to know?
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-form">
+
+                    <input
+                        type="text"
+                        id="chatQuestion"
+                        placeholder="Type your question here..."
+                        aria-label="Type your question"
+                        autocomplete="off"
+                        maxlength="1000"
+                        required
+                    >
+
+                    <button type="submit" id="chatSendButton">
+                        Send
+                    </button>
+
+                </form>
+
+                <p class="chatbot-note">
+                    Please verify important school requirements
+                    with the appropriate campus office.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+<!-- ONLINE CONCERN FORM -->
+<section class="contact" id="concern-form">
+
+    <p class="section-label">ONLINE STUDENT SERVICES</p>
+
+    <h2>Submit Your Concern</h2>
+
+    <p>
+        Fill out the form below to send your inquiry
+        or concern to the appropriate campus office.
+    </p>
+
+    <form id="concernForm">
+
+        <div class="form-group">
+            <label for="student_name">Full Name</label>
+
+            <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                placeholder="Enter your full name"
+                required
+                minlength="2"
+                maxlength="150"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">Gmail Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@gmail.com"
+                required
+                maxlength="254"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="concern">Describe Your Concern</label>
+
+            <textarea
+                id="concern"
+                name="concern"
+                rows="5"
+                placeholder="Write your question or concern here..."
+                required
+                minlength="5"
+                maxlength="3000"
+            ></textarea>
+        </div>
+
+        <button type="submit" class="hero-button">
+            Submit Concern
+        </button>
+
+        <p id="formMessage" role="status" aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+
+        <!-- CONTACT SECTION -->
+        <section class="contact" id="contact">
+            <p class="section-label">WE ARE HERE TO HELP</p>
+
+            <h2>Need Assistance?</h2>
+
+            <p>
+                Have a question or concern? Use NEMSU AskBot
+                to find information or submit your inquiry.
+            </p>
+
+            <div class="contact-buttons">
+                <a href="#chatbot" class="hero-button">
+                    Ask NEMSU AskBot
+                </a>
+
+                <a href="#concern-form" class="secondary-button">
+                    Submit Your Concern
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            NEMSU <span>AskBot</span>
+        </div>
+
+        <p>Your Campus. Your Questions. Your Guide.</p>
+
+        <p class="copyright">
+            © 2026 NEMSU AskBot | NEMSU Cantilan Campus
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,887 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff8fc;
+    color: #3d294d;
+    overflow-x: hidden;
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(120,81,169,0.10);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #7851a9;
+}
+
+.logo span,
+.footer-logo span {
+    color: #e69ac1;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #604774;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: linear-gradient(120deg,#7851a9,#e6a9cc);
+    color: white;
+    box-shadow: 0 5px 15px rgba(120,81,169,0.18);
+}
+
+/* =================================
+   PAGE SWITCHING
+================================= */
+.page-section {
+    display: none;
+    min-height: 78vh;
+}
+
+.page-section.active {
+    display: flex;
+    flex-direction: column;
+    animation: pageEnter 0.65s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =================================
+   HOME SECTION
+================================= */
+.hero {
+    min-height: 78vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 8%;
+    background: linear-gradient(120deg,#7851a9,#b68bd8,#f3b9d5);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "✿";
+    position: absolute;
+    color: rgba(255,255,255,0.20);
+    font-size: 150px;
+    pointer-events: none;
+}
+
+.hero::before {
+    top: 15px;
+    left: 5%;
+}
+
+.hero::after {
+    bottom: 5px;
+    right: 6%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 800px;
+    padding: 45px 40px;
+    border: 1.5px solid rgba(255,255,255,0.8);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px rgba(65,35,90,0.20),
+                inset 0 1px 15px rgba(255,255,255,0.3);
+}
+
+.welcome {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    color: #fff0f8;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ffe1ef;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 0 auto 30px;
+}
+
+.hero-buttons,
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-button,
+.secondary-button {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.35s ease;
+}
+
+.hero-button {
+    background: white;
+    color: #7851a9;
+    box-shadow: 0 5px 15px rgba(65,35,90,0.12);
+}
+
+.hero-button:hover {
+    background: #ffe1ef;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(65,35,90,0.18);
+}
+
+.secondary-button {
+    border: 2px solid white;
+    color: white;
+}
+
+.secondary-button:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-5px);
+}
+
+/* =================================
+   SHARED SECTION DESIGN
+================================= */
+.section-label {
+    color: #d77eae;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.about h2,
+.features h2,
+.contact h2 {
+    font-size: 36px;
+    color: #7851a9;
+    margin-bottom: 22px;
+}
+
+.about,
+.features,
+.contact {
+    position: relative;
+    margin: 35px 5%;
+    padding: 65px 8%;
+    border-radius: 30px;
+    border: 1.5px solid #e5c7e7;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(120,81,169,0.12),
+                inset 0 1px 15px rgba(255,255,255,0.8);
+    transition: box-shadow 0.4s ease;
+}
+
+/* Glossy light reflection */
+.about::before,
+.features::before,
+.contact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transition: left 0.9s ease;
+    pointer-events: none;
+}
+
+.about:hover::before,
+.features:hover::before,
+.contact:hover::before {
+    left: 130%;
+}
+
+.about:hover,
+.features:hover,
+.contact:hover {
+    box-shadow: 0 20px 45px rgba(120,81,169,0.18);
+}
+
+/* =================================
+   ABOUT SECTION
+================================= */
+.about {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg,#7851a9,#b68bd8 55%,#f3b9d5);
+    color: white;
+}
+
+/* Decorative outline flowers */
+.about::after {
+    content: "❀       ✿       ❀";
+    position: absolute;
+    bottom: 15px;
+    right: 25px;
+    color: rgba(255,255,255,0.65);
+    font-size: 30px;
+    letter-spacing: 12px;
+    pointer-events: none;
+}
+
+.about .section-label {
+    color: #ffe5f2;
+}
+
+.about h2 {
+    color: white;
+}
+
+.about-description {
+    max-width: 780px;
+    margin: 0 auto 18px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.94);
+}
+
+.goal-box {
+    max-width: 650px;
+    width: 100%;
+    margin: 30px auto 0;
+    padding: 30px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 12px rgba(255,255,255,0.2),
+                0 8px 22px rgba(65,35,90,0.12);
+    transition: 0.35s ease;
+}
+
+.goal-box:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.25);
+}
+
+.goal-box h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.goal-box p {
+    color: rgba(255,255,255,0.95);
+    line-height: 1.8;
+}
+
+/* =================================
+   FEATURES SECTION
+================================= */
+.features {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg,#f4e6fc,#fff0f8,#f3d9ef);
+}
+
+.features-description {
+    color: #765f83;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.78);
+    padding: 35px 25px;
+    border: 1.5px solid #dfb9e1;
+    border-radius: 24px;
+    width: 290px;
+    box-shadow: 0 8px 25px rgba(120,81,169,0.10);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #a875c9;
+    box-shadow: 0 16px 32px rgba(120,81,169,0.18);
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#e6d4f6,#ffdbea);
+    color: #7851a9;
+    font-size: 27px;
+    box-shadow: 0 5px 15px rgba(120,81,169,0.12);
+    transition: transform 0.35s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.feature-card h3 {
+    color: #7851a9;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #765f83;
+    line-height: 1.8;
+}
+
+.feature-card::after {
+    content: "❀";
+    position: absolute;
+    bottom: 5px;
+    right: 12px;
+    color: #d8a4d1;
+    opacity: 0.65;
+    font-size: 27px;
+    pointer-events: none;
+}
+
+/* =================================
+   CONTACT SECTION
+================================= */
+.contact {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(120deg,#f3b9d5,#e6d4f6,#fff8fc);
+}
+
+.contact::after {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 30px;
+    font-size: 100px;
+    color: rgba(255,255,255,0.5);
+    pointer-events: none;
+}
+
+.contact .section-label,
+.contact h2,
+.contact p,
+.contact-buttons {
+    position: relative;
+    z-index: 1;
+}
+
+.contact p:not(.section-label) {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #765f83;
+    line-height: 1.8;
+}
+
+.contact-buttons {
+    justify-content: center;
+}
+
+/* =================================
+   FOOTER
+================================= */
+footer {
+    text-align: center;
+    padding: 25px 20px 18px;
+    background: linear-gradient(120deg,#7851a9,#b68bd8);
+    color: white;
+}
+
+.footer-logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin-bottom: 7px;
+}
+
+.copyright {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 5px;
+}
+
+/* =================================
+   BUTTON ANIMATIONS
+================================= */
+.hero-button,
+.secondary-button {
+    transition: all 0.35s ease;
+}
+
+.hero-button:hover,
+.secondary-button:hover {
+    transform: translateY(-5px);
+}
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+@media (max-width: 700px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    nav {
+        gap: 5px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+
+    .hero {
+        padding: 45px 6%;
+        min-height: 75vh;
+    }
+
+    .hero-content {
+        padding: 30px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .about,
+    .features,
+    .contact {
+        margin: 20px 3%;
+        padding: 45px 7%;
+    }
+
+    .about h2,
+    .features h2,
+    .contact h2 {
+        font-size: 28px;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =====================================
+   STUDENT CONCERN SUBMISSION FORM
+===================================== */
+
+#concern-form form {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 35px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid #dfb9e1;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(120, 81, 169, 0.12);
+}
+
+#concern-form .form-group {
+    margin-bottom: 20px;
+}
+
+#concern-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #604774;
+    font-weight: 600;
+}
+
+#concern-form input,
+#concern-form select,
+#concern-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #dfc6e8;
+    border-radius: 12px;
+    background: #fffafd;
+    color: #3d294d;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#concern-form input:focus,
+#concern-form select:focus,
+#concern-form textarea:focus {
+    border-color: #a875c9;
+    box-shadow: 0 0 0 3px rgba(120, 81, 169, 0.12);
+}
+
+#concern-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#concern-form input::placeholder,
+#concern-form textarea::placeholder {
+    color: #ad9bb7;
+}
+
+#concern-form button {
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(120deg, #7851a9, #e6a9cc);
+    color: white;
+    font-size: 15px;
+}
+
+#concern-form button:hover {
+    background: linear-gradient(120deg, #684092, #d77eae);
+}
+
+#concern-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#formMessage {
+    margin-top: 18px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE FORM DESIGN */
+@media (max-width: 700px) {
+
+    #concern-form form {
+        padding: 22px 17px;
+    }
+
+    #concern-form input,
+    #concern-form select,
+    #concern-form textarea {
+        font-size: 16px;
+    }
+
+    #concern-form button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   NEMSU ASKBOT - AI CHATBOT DESIGN
+===================================== */
+
+.chatbot-section {
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff8fc, #f5e9ff, #ffeaf4);
+}
+
+.chatbot-section h2 {
+    color: #604078;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.chatbot-description {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: #765e85;
+    line-height: 1.7;
+}
+
+.chatbot-box {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    overflow: hidden;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e3c8ed;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(120, 81, 169, 0.15);
+}
+
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px;
+    color: white;
+    background: linear-gradient(120deg, #7851a9, #d99acb);
+}
+
+.chatbot-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 23px;
+}
+
+.chatbot-header h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.chatbot-header span {
+    font-size: 12px;
+}
+
+.chatbot-status {
+    margin-left: auto;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 280px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 25px 20px;
+    background: #fffafd;
+}
+
+.bot-message,
+.user-message {
+    max-width: 85%;
+    padding: 13px 17px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    align-self: flex-start;
+    color: #503b63;
+    background: #f0e5fa;
+    border-bottom-left-radius: 4px;
+}
+
+.user-message {
+    align-self: flex-end;
+    color: white;
+    background: linear-gradient(120deg, #7851a9, #d98fbd);
+    border-bottom-right-radius: 4px;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    padding: 18px;
+    border-top: 1px solid #f0e1f1;
+    background: white;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1.5px solid #dfc6e8;
+    border-radius: 12px;
+    outline: none;
+    color: #3d294d;
+    font-size: 14px;
+}
+
+.chat-form input:focus {
+    border-color: #a875c9;
+    box-shadow: 0 0 0 3px rgba(120, 81, 169, 0.12);
+}
+
+.chat-form button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(120deg, #7851a9, #d99acb);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.chat-form button:hover {
+    background: linear-gradient(120deg, #684092, #d77eae);
+}
+
+.chat-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.chatbot-note {
+    padding: 0 18px 18px;
+    margin: 0;
+    color: #927fa0;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* CHATBOT MOBILE DESIGN */
+@media (max-width: 700px) {
+
+    .chatbot-section {
+        padding: 70px 15px;
+    }
+
+    .chatbot-section h2 {
+        font-size: 28px;
+    }
+
+    .chatbot-header {
+        padding: 17px;
+    }
+
+    .chatbot-status {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .chat-messages {
+        min-height: 250px;
+        padding: 18px 13px;
+    }
+
+    .bot-message,
+    .user-message {
+        max-width: 92%;
+        font-size: 13px;
+    }
+
+    .chat-form {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .chat-form input {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .chat-form button {
+        padding: 12px 16px;
+    }
+}
